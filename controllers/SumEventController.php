@@ -41,7 +41,7 @@ final class SumEventController extends Controller
             return ['errors' => $form->errors];
         }
 
-        $dto = new SumEventRequest(numbers: $form->numbers);
+        $dto = new SumEventRequest(numbers: array_map('intval', $form->numbers));
         $sum = $this->calculator->calculate($dto);
 
         return ['sum' => $sum];

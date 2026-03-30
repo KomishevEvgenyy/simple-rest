@@ -8,7 +8,6 @@ use yii\base\Model;
 
 /**
  * Validates the incoming JSON body for POST /api/sum-event.
- * Maps validated data into a DTO via toDto().
  */
 final class SumEventForm extends Model
 {
