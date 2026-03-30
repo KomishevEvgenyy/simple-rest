@@ -4,6 +4,11 @@ $params = require __DIR__ . '/params.php';
 $db = require __DIR__ . '/db.php';
 
 $config = [
+    'container' => [
+        'definitions' => [
+            \app\interfaces\EvenSumCalculatorInterface::class => \app\services\EvenSumCalculator::class,
+        ],
+    ],
     'id' => 'basic',
     'basePath' => dirname(__DIR__),
     'bootstrap' => ['log'],
@@ -15,6 +20,9 @@ $config = [
         'request' => [
             // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
             'cookieValidationKey' => 'jQbDelZt4fL1DJjNjKcP9rDC7jHcJ7kN',
+            'parsers' => [
+                'application/json' => \yii\web\JsonParser::class,
+            ],
         ],
         'cache' => [
             'class' => 'yii\caching\FileCache',
@@ -42,14 +50,13 @@ $config = [
             ],
         ],
         'db' => $db,
-        /*
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
+                ['class' => 'yii\web\UrlRule', 'pattern' => 'api/sum-event', 'route' => 'sum-event/create', 'verb' => 'POST'],
             ],
         ],
-        */
     ],
     'params' => $params,
 ];
